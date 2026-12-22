@@ -1,4 +1,4 @@
-FROM python:3.14-slim-bookworm@sha256:82bc3c539b8813ada9d68c63b40158fa002f7f33de9bf3312a3dfdc0620dff56 AS builder
+FROM python:3.15-slim-bookworm@sha256:d774b04182cb28e408cc2857045ca7de23fcd4e813e901ea7c7038c0f43c8017 AS builder
 
 WORKDIR /app
 
@@ -19,7 +19,7 @@ COPY tests/requirements-test.txt /app/requirements-test.txt
 RUN pip install --no-cache-dir --target=/dependencies -r requirements-test.txt
 
 # --- Final Stage ---
-FROM python:3.14-slim-bookworm@sha256:82bc3c539b8813ada9d68c63b40158fa002f7f33de9bf3312a3dfdc0620dff56
+FROM python:3.15-slim-bookworm@sha256:d774b04182cb28e408cc2857045ca7de23fcd4e813e901ea7c7038c0f43c8017
 
 WORKDIR /app
 
